@@ -6,13 +6,18 @@ import {
 } from '../util/parameters';
 import { MapKitToken } from '../util/token';
 
-export default interface MapProps {
+/**
+ * @typeParam Token The type of the `token` prop, inferred from usage. A custom
+ * `load` receives exactly this type, so loaders typed `(token: string) => …`
+ * remain valid when `token` is a string.
+ */
+export default interface MapProps<Token extends MapKitToken = MapKitToken> {
   /**
    * Custom load method for MapKit JS.
    * Receives the same token (or provider) as the `token` prop.
    * When using a custom load, you own `mapkit.init` and authorization.
    */
-  load?: (token: MapKitToken) => Promise<void>;
+  load?: (token: Token) => Promise<void>;
 
   /**
    * A MapKit JS JWT string, or a function that returns one (sync or async).
@@ -23,7 +28,7 @@ export default interface MapProps {
    *
    * @see {@link https://developer.apple.com/documentation/mapkitjs/mapkitinitializationoptions/authorizationcallback}
    */
-  token: MapKitToken;
+  token: Token;
 
   /**
    * The map’s color scheme when displaying standard or muted standard map types.

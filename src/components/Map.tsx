@@ -12,9 +12,10 @@ import {
   toMapKitFeatureVisibility, fromMapKitRegion,
 } from '../util/parameters';
 import MapProps from './MapProps';
+import { MapKitToken } from '../util/token';
 import forwardMapkitEvent from '../util/forwardMapkitEvent';
 
-const Map = React.forwardRef<mapkit.Map | null, React.PropsWithChildren<MapProps>>(({
+const MapImpl = React.forwardRef<mapkit.Map | null, React.PropsWithChildren<MapProps>>(({
   children = undefined,
 
   load: customLoad,
@@ -290,4 +291,14 @@ const Map = React.forwardRef<mapkit.Map | null, React.PropsWithChildren<MapProps
     </React.StrictMode>
   );
 });
+MapImpl.displayName = 'Map';
+
+/**
+ * `forwardRef` does not preserve type parameters, so the component is re-typed
+ * as a generic function. `Token` is inferred from the `token` prop, which lets
+ * a custom `load` be typed for the exact token type passed in.
+ */
+const Map = MapImpl as <Token extends MapKitToken = MapKitToken>(
+  props: React.PropsWithChildren<MapProps<Token>> & React.RefAttributes<mapkit.Map | null>,
+) => React.ReactElement | null;
 export default Map;

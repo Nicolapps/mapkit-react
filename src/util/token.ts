@@ -11,7 +11,8 @@ export type MapKitToken = string | (() => string | Promise<string>);
 
 /**
  * Resolves a {@link MapKitToken} to a JWT string.
+ * Errors thrown synchronously by a provider become a rejected promise.
  */
-export function resolveMapKitToken(token: MapKitToken): Promise<string> {
-  return Promise.resolve(typeof token === 'function' ? token() : token);
+export async function resolveMapKitToken(token: MapKitToken): Promise<string> {
+  return typeof token === 'function' ? token() : token;
 }

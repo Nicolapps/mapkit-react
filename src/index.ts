@@ -25,4 +25,3 @@ export type {
 } from './events';
 
 export type { MapKitToken } from './util/token';
-export { resolveMapKitToken } from './util/token';

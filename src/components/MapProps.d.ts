@@ -1,14 +1,28 @@
 import { MapInteractionEvent, UserLocationChangeEvent, UserLocationErrorEvent } from '../events';
 import { ColorScheme, MapType, Distances, LoadPriority, CoordinateRegion, PointOfInterestCategory, FeatureVisibility } from '../util/parameters';
-export default interface MapProps {
+import { MapKitToken } from '../util/token';
+/**
+ * @typeParam Token The type of the `token` prop, inferred from usage. A custom
+ * `load` receives exactly this type, so loaders typed `(token: string) => …`
+ * remain valid when `token` is a string.
+ */
+export default interface MapProps<Token extends MapKitToken = MapKitToken> {
     /**
      * Custom load method for MapKit JS.
+     * Receives the same token (or provider) as the `token` prop.
+     * When using a custom load, you own `mapkit.init` and authorization.
      */
-    load?: (token: string) => Promise<void>;
+    load?: (token: Token) => Promise<void>;
     /**
-     * The token provided by MapKit JS.
+     * A MapKit JS JWT string, or a function that returns one (sync or async).
+     *
+     * MapKit JS may request a token throughout a session when the previous one
+     * expires. Use a provider function to mint short-lived tokens from your
+     * server — never put your MapKit private key in client-side code.
+     *
+     * @see {@link https://developer.apple.com/documentation/mapkitjs/mapkitinitializationoptions/authorizationcallback}
      */
-    token: string;
+    token: Token;
     /**
      * The map’s color scheme when displaying standard or muted standard map types.
      * Offers the options ColorScheme.Dark, ColorScheme.Light and ColorScheme.Auto.

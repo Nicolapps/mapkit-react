@@ -88,6 +88,9 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/KlotzJesse"><img src="https://avatars.githubusercontent.com/u/9445140?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Jesse Klotz</b></sub></a><br /><a href="https://github.com/Nicolapps/mapkit-react/commits?author=KlotzJesse" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Yuxiang-Huang"><img src="https://avatars.githubusercontent.com/u/78173038?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Yuxiang Huang</b></sub></a><br /><a href="https://github.com/Nicolapps/mapkit-react/commits?author=Yuxiang-Huang" title="Code">💻</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/iloveitaly"><img src="https://avatars.githubusercontent.com/u/150855?v=4?s=100" width="100px;" alt=""/><br /><sub><b>Michael Bianco</b></sub></a><br /><a href="https://github.com/Nicolapps/mapkit-react/commits?author=iloveitaly" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 
